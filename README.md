@@ -45,16 +45,6 @@ Your choices and picks are saved in your browser when local storage is available
 
 **Share link** puts your choice names and picks inside the link. Anyone with that link can read them. Avoid sharing private information.
 
-## Run it on your computer
-
-You need Python installed. Open a terminal in this folder and run
-
-```sh
-python -m http.server 8000
-```
-
-Then open [http://localhost:8000](http://localhost:8000) in your browser. No build step or server account is needed.
-
 ## What's in the folders?
 
 * `index.html` opens the app.
@@ -63,15 +53,3 @@ Then open [http://localhost:8000](http://localhost:8000) in your browser. No bui
 * `src/state/` saves progress and makes share links.
 * `src/engine/` schedules pairs, encodes comparisons, and calculates scores.
 * `tests/` checks the engine for lists of 3 to 10 choices.
-
-## Publish on GitHub Pages
-
-Open the repository's **Settings → Pages**. Choose **Deploy from a branch**, then select **main** and **/(root)**. Save and wait for GitHub to publish the site.
-
-## Run the tests
-
-With Node.js 22 or newer, run
-
-```sh
-node tests/engine.test.js
-```
