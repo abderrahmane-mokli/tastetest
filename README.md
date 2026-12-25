@@ -1,29 +1,77 @@
 # TasteTest
 
-A static, mobile-friendly pairwise ranking workspace. Enter 3–10 options, compare them, review a shortlist, and optionally share a link. All session data stays in the browser until you share it.
+**Pick your favorite, two choices at a time.**
 
-## Run locally
+Imagine you are choosing between three games. Picking the best one from a long list feels hard. TasteTest makes it easier by showing you two games at a time. You pick the one you like more. The app uses your picks to build a ranked list.
 
-Serve this directory with `python -m http.server 8000` and open http://localhost:8000. No installation or build step is required. ES modules need an HTTP server.
+## Try it
 
-## GitHub Pages
+Visit [TasteTest](https://abderrahmane-mokli.github.io/tastetest/).
 
-In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. The site will be available at `https://<username>.github.io/<repo>/` after deployment. All asset paths are relative.
+1. Enter 3 to 10 choices. You can also try an example.
+2. Press **Start ranking**.
+3. Pick your favorite from each pair. Use the cards, the 1 and 2 keys, or the arrow keys.
+4. Press **Undo** if you picked the wrong one. You can also add a choice while playing.
+5. Press **Finish now** once every choice has appeared, or keep comparing.
+6. See your top three and the full list. **Keep refining** lets you make more picks.
 
-## Research and implementation
+## How does it work?
 
-The engines adapt three supplied preprints:
+TasteTest borrows ideas from three research papers.
 
-* Lin, Sun and Wu, [Optimal Picking Sequences for Chores](https://arxiv.org/abs/2612.41215v1), Lemmas 3.3–3.4. Exposure deficits guide two-option scheduling. The paper's limiting ratio is used to shape larger-list targets. It concerns chore allocation, and does not prove optimal pair scheduling here.
-* Pujol, [Universal targets for two-edge-coloured and signed planar graphs](https://arxiv.org/abs/2612.41257v1), Corollary 3 and Proposition 5. A greedy planar backbone is embedded on a circle and encoded by odd six-bit words at Hamming distances 2 and 4. Edges that do not fit the embedding or search budget are omitted and counted in the inspector. Theorem 6 concerns inversion diameter. A distance of 4 is used as a heuristic conflict marker.
-* de Feo, [Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent](https://arxiv.org/abs/2612.41420v1), Theorem 1.1 and equation (2.16). The solver replays observed hinge-loss subgradients with step size 1/(μj), projects to [-4,4], and returns the last iterate. The theorem assumes bounded unbiased subgradients of a fixed objective. A single pass over adaptive comparisons does not establish a statistical confidence bound.
+### 1. Give choices a fair turn
 
-Close-call badges use the requested score-gap threshold or a Hamming distance of four between adjacent ranked codes. Scores are relative and can change when more choices are made. Six-bit codes for unconnected vertices have no independent confidence interpretation. The inspector exposes omitted edges and the threshold.
+The app counts how often each choice appears. It tries to give less-seen choices more turns and sometimes compares choices from far apart in the ranking.
 
-## Controls and privacy
+This idea comes from [research on taking turns](https://arxiv.org/abs/2612.41215v1). The paper studies sharing chores. TasteTest adapts the idea to pairs.
 
-Choose cards with touch, mouse, 1/2 or the arrow keys. Undo with the button, Ctrl+Z or Backspace. Add an option during a session, finish once every option has appeared, or refine the results. Progress is saved in localStorage when available. Shared URLs contain option names and comparison history in the fragment. Anyone with the link can read them. Browser storage can be cleared by the browser or user.
+### 2. Look for disagreements
 
-## Checks
+You might prefer A over B, B over C, and C over A. That makes a circle of preferences. The app draws a mathematical version of comparisons and gives choices six-digit codes made of 0s and 1s.
 
-Run `node tests/engine.test.js` with Node.js 22 or newer. Node is only needed for tests.
+The codes come from [research on colored graphs](https://arxiv.org/abs/2612.41257v1). The app can encode only part of the comparison graph. The inspector shows how many edges were left out.
+
+### 3. Update the scores
+
+The app gives each choice a score and adjusts the scores using your picks. It uses a method called gradient descent, which takes small mathematical steps toward a better fit.
+
+This is inspired by [research on the last step of gradient descent](https://arxiv.org/abs/2612.41420v1). The method gives a ranking at any point in the session.
+
+**Too close to call** means the scores are close together or the codes meet the app's distance rule. It is a helpful hint, not a proven measure of confidence. Codes can also be far apart for choices that were never compared.
+
+## Where is my data?
+
+Your choices and picks are saved in your browser when local storage is available. Refreshing the page should keep your progress. Clearing browser data can erase it.
+
+**Share link** puts your choice names and picks inside the link. Anyone with that link can read them. Avoid sharing private information.
+
+## Run it on your computer
+
+You need Python installed. Open a terminal in this folder and run
+
+```sh
+python -m http.server 8000
+```
+
+Then open [http://localhost:8000](http://localhost:8000) in your browser. No build step or server account is needed.
+
+## What's in the folders?
+
+* `index.html` opens the app.
+* `styles/` controls how it looks on phones and computers.
+* `src/ui/` contains the setup, comparison, and results screens.
+* `src/state/` saves progress and makes share links.
+* `src/engine/` schedules pairs, encodes comparisons, and calculates scores.
+* `tests/` checks the engine for lists of 3 to 10 choices.
+
+## Publish on GitHub Pages
+
+Open the repository's **Settings → Pages**. Choose **Deploy from a branch**, then select **main** and **/(root)**. Save and wait for GitHub to publish the site.
+
+## Run the tests
+
+With Node.js 22 or newer, run
+
+```sh
+node tests/engine.test.js
+```
