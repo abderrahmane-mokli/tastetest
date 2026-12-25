@@ -11,7 +11,7 @@ export function analyze(options, history) {
   ranked.forEach((r,k) => {
     const next = ranked[k+1];
     r.close = !!next && (Math.abs(r.w-next.w) < limit ||
-      (graph.included.some(e => (e.a === r.i && e.b === next.i || e.b === r.i && e.a === next.i) && e.d === 4)));
+      distance(graph.codes[r.i], graph.codes[next.i]) === 4);
   });
   return {weights, graph, ranked, counts:exposure(n,history), targets:targets(n), limit};
 }

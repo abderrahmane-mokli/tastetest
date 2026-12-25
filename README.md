@@ -18,7 +18,7 @@ The engines adapt three supplied preprints:
 * Pujol, [Universal targets for two-edge-coloured and signed planar graphs](https://arxiv.org/abs/2612.41257v1), Corollary 3 and Proposition 5. A greedy planar backbone is embedded on a circle and encoded by odd six-bit words at Hamming distances 2 and 4. Edges that do not fit the embedding or search budget are omitted and counted in the inspector. Theorem 6 concerns inversion diameter. A distance of 4 is used as a heuristic conflict marker.
 * de Feo, [Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent](https://arxiv.org/abs/2612.41420v1), Theorem 1.1 and equation (2.16). The solver replays observed hinge-loss subgradients with step size 1/(μj), projects to [-4,4], and returns the last iterate. The theorem assumes bounded unbiased subgradients of a fixed objective. A single pass over adaptive comparisons does not establish a statistical confidence bound.
 
-Close-call badges use the requested score-gap threshold or a conflicting encoded edge. Scores are relative and can change when more choices are made. Six-bit codes for unconnected vertices have no independent confidence interpretation. The inspector exposes omitted edges and the threshold.
+Close-call badges use the requested score-gap threshold or a Hamming distance of four between adjacent ranked codes. Scores are relative and can change when more choices are made. Six-bit codes for unconnected vertices have no independent confidence interpretation. The inspector exposes omitted edges and the threshold.
 
 ## Controls and privacy
 

@@ -11,7 +11,7 @@ export function resultsView(s, a) {
         ${r.close ? '<li class="close-row"><span class="badge">Too close to call</span></li>' : ''}`).join('')}</ol>
     </section>
     <details class="panel inspector"><summary>Under the hood <span>Math &amp; graph inspector</span></summary>
-      <p class="muted">Scores and badges are heuristic. A close call indicates a small score gap or a conflicting encoded comparison.</p>
+      <p class="muted">Scores and badges are heuristic. A close call indicates a small score gap or a distance of four between codes. Unconnected codes can also have distance four.</p>
       <div class="table-wrap"><table><thead><tr><th>Option</th><th>Weight</th><th>Code</th><th>Exposure</th><th>Target</th></tr></thead>
       <tbody>${s.options.map((name,i) => `<tr><th>${esc(name)}</th><td>${a.weights[i].toFixed(3)}</td><td><code>${a.graph.codes[i].toString(2).padStart(6,'0')}</code></td><td>${a.counts[i]}</td><td>${(100*a.targets[i]).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div>
       <h3>Hamming distances</h3><div class="table-wrap"><table><thead><tr><th>Option</th>${s.options.map((_,i) => `<th>${i+1}</th>`).join('')}</tr></thead>
