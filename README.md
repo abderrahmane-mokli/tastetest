@@ -26,4 +26,4 @@ Choose cards with touch, mouse, 1/2 or the arrow keys. Undo with the button, Ctr
 
 ## Checks
 
-Run `node --experimental-default-type=module tests/engine.test.js` with a current Node.js version. Node is only needed for tests.
+Run `node tests/engine.test.js` with Node.js 22 or newer. Node is only needed for tests.
